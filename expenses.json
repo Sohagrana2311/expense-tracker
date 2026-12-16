@@ -1,0 +1,22 @@
+[
+  {
+    "title": "tea",
+    "amount": 20
+  },
+  {
+    "title": "rice",
+    "amount": 120
+  },
+  {
+    "title": "milk",
+    "amount": 60
+  },
+  {
+    "title": "bus",
+    "amount": 30
+  },
+  {
+    "title": "nasta",
+    "amount": 50.0
+  }
+]
