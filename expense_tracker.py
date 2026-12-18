@@ -4,11 +4,11 @@ import os
 FILE_NAME = "expenses.json"
 
 def load_data(filename):
-    if os.path.exists(filename):
-        with open(filename, "r") as file:
-            data = json.load(file)
-            return data
-    else:
+    try:
+        with open(filename, "r") as f:
+            data = json.load(f)
+        return data
+    except (FileNotFoundError, json.JSONDecodeError):
         return []
 def save_data(filename, data):
     try:
@@ -36,20 +36,32 @@ def total_expenses(expenses):
     for expense in expenses:
         total += expense["amount"]
     return total
+def menu():
+    print("\nExpense Tracker")
+    print("1. Add Expense")
+    print("2. View Expenses")
+    print("3. Total Expenses")
+    print("4. Exit")
+    choice = input("Enter your choice: ")
+    return choice
+def ask_amount():
+    while True:
+        try:
+            amount = float(input("Enter expense amount: "))
+            if amount <= 0:
+                print("Amount cannot be zero or negative. Please enter a valid number.")
+                # amount = float(input("Enter expense amount: "))
+            else:
+                return amount
+        except ValueError:
+            print("Invalid amount. Please enter a valid number.")
 
 def main():
     while True:
-        print("\nExpense Tracker")
-        print("1. Add Expense")
-        print("2. View Expenses")
-        print("3. Total Expenses")
-        print("4. Exit")
-
-        choice = input("Enter your choice: ")
-
+        choice = menu()
         if choice == "1":
             title = input("Enter expense title: ")
-            amount = float(input("Enter expense amount: "))
+            amount = ask_amount()
             if add_expense(FILE_NAME, title, amount):
                 print("Expense added successfully.")
             else:
